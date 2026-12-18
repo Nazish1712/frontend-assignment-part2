@@ -1,50 +1,73 @@
 import { useState } from "react";
-import { Link } from "react-router-dom";
 import data from "../../data/workspace.json";
 
-export function Clients() {
-  const [search, setSearch] = useState("");
-  const term = search.trim().toLowerCase();
-  const shown = data.clients.filter((client) => {
-    if (!term) return true;
-    return `${client.name} ${client.contact}`.toLowerCase().includes(term);
-  });
+export function Clients({ items = data.items }) {
+  const [clientId, setClientId] = useState("C01");
+  const [filter, setFilter] = useState("all");
+  const client = data.clients.find((item) => item.id === clientId);
+  const clientItems = items.filter((item) => item.clientId === clientId);
+  const waitingOnUs = clientItems.filter((item) => item.waitingOn === "us");
+  const waitingOnClient = clientItems.filter((item) => item.waitingOn === "client");
+  let shown = clientItems;
+
+  if (filter === "us") shown = waitingOnUs;
+  if (filter === "client") shown = waitingOnClient;
 
   return (
     <div>
       <h1 className="font-serif text-[36px] leading-none font-normal md:text-[44px]">Clients</h1>
-      <input
-        className="mt-5 w-full border border-rule bg-page px-2 py-1.5 text-[13px] text-ink"
-        type="search"
-        placeholder="Search clients..."
-        value={search}
-        onChange={(event) => setSearch(event.target.value)}
-      />
 
-      {shown.length === 0 ? (
-        <p className="py-8 font-serif text-[16px] text-ink-soft italic">No clients found</p>
-      ) : (
-        <div className="mt-4">
-          <div className="grid grid-cols-[minmax(0,1fr)_1fr_52px] border-b border-rule py-2 text-[10px] tracking-[0.14em] text-muted uppercase md:grid-cols-[minmax(0,1fr)_180px_80px]">
-            <span>Client</span>
-            <span>Contact</span>
-            <span className="text-right">Projects</span>
-          </div>
-          {shown.map((client) => {
-            const projects = data.projects.filter((project) => project.clientId === client.id).length;
-            return (
-              <Link key={client.id} to={`/clients/${client.id}`} className="grid grid-cols-[minmax(0,1fr)_1fr_52px] items-center gap-2 border-b border-rule py-3 md:grid-cols-[minmax(0,1fr)_180px_80px]">
-                <div className="min-w-0">
-                  <p className="text-ink">{client.name}</p>
-                  <p className="text-ink-soft">{client.category}</p>
-                </div>
-                <p className="text-ink-soft">{client.contact}</p>
-                <p className="font-mono text-[11px] text-ink-soft md:text-right">{projects} ›</p>
-              </Link>
-            );
-          })}
+      <select
+        className="mt-4 border border-rule bg-page px-2 py-1.5 text-[13px] text-ink"
+        aria-label="Select client"
+        value={clientId}
+        onChange={(event) => {
+          setClientId(event.target.value);
+          setFilter("all");
+        }}
+      >
+        {data.clients.map((item) => (
+          <option key={item.id} value={item.id}>
+            {item.name}
+          </option>
+        ))}
+      </select>
+
+      <p className="mt-2 text-ink-soft">
+        {client.contact} · {client.position}
+      </p>
+
+      <div className="mt-4 bg-sidebar px-4 py-3">
+        <div className="flex items-baseline justify-between gap-3">
+          <p className="text-[10px] tracking-[0.14em] text-muted uppercase">Last client message</p>
+          <p className="font-mono text-[11px] text-muted">{client.time}</p>
         </div>
-      )}
+        <p className="mt-2 font-serif text-[16px] leading-snug text-ink italic">“{client.lastMessage}”</p>
+      </div>
+
+      <div className="mt-5 flex gap-4 overflow-x-auto">
+        <button type="button" className={`shrink-0 border-b-2 pb-2 ${filter === "all" ? "border-accent" : "border-transparent"}`} onClick={() => setFilter("all")}>
+          All ({clientItems.length})
+        </button>
+        <button type="button" className={`shrink-0 border-b-2 pb-2 ${filter === "us" ? "border-accent" : "border-transparent"}`} onClick={() => setFilter("us")}>
+          Waiting on us ({waitingOnUs.length})
+        </button>
+        <button type="button" className={`shrink-0 border-b-2 pb-2 ${filter === "client" ? "border-accent" : "border-transparent"}`} onClick={() => setFilter("client")}>
+          On client ({waitingOnClient.length})
+        </button>
+      </div>
+
+      {shown.length === 0 ? <p className="py-8 font-serif text-[16px] text-ink-soft italic">Nothing pending</p> : null}
+
+      <div className="mt-2">
+        {shown.map((item) => (
+          <div key={item.id} className="grid grid-cols-[80px_minmax(0,1fr)_70px] items-baseline gap-3 border-b border-rule py-3">
+            <p className="text-ink-soft">{item.module}</p>
+            <p>{item.text}</p>
+            <p className="text-right text-[10px] tracking-[0.12em] text-muted uppercase">{item.waitingOn === "us" ? "On us" : "On client"}</p>
+          </div>
+        ))}
+      </div>
     </div>
   );
 }

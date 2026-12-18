@@ -1,6 +1,5 @@
 import { useState } from "react";
 import { NavLink, Navigate, Route, Routes } from "react-router-dom";
-import { ClientOverview } from "./pages/ClientOverview.jsx";
 import { Clients } from "./pages/Clients.jsx";
 import { DesignSystem } from "./pages/DesignSystem.jsx";
 import { Finance } from "./pages/Finance.jsx";
@@ -8,12 +7,14 @@ import { Hiring } from "./pages/Hiring.jsx";
 import { Home } from "./pages/Home.jsx";
 import { Projects } from "./pages/Projects.jsx";
 import { Sales } from "./pages/Sales.jsx";
+import data from "../data/workspace.json";
 
 export function App() {
   const [isDark, setIsDark] = useState(() => document.documentElement.classList.contains("dark"));
   const [menuOpen, setMenuOpen] = useState(false);
   const [role, setRole] = useState(() => localStorage.getItem("role") || "admin");
   const modules = role === "admin" ? ["Projects", "Clients", "Finance", "Hiring", "Sales"] : ["Projects", "Clients"];
+  const items = role === "editor" ? data.items.filter((item) => item.module === "Projects" || item.module === "Clients") : data.items;
 
   const handleThemeChange = () => {
     const next = document.documentElement.classList.contains("dark") ? "light" : "dark";
@@ -95,10 +96,9 @@ export function App() {
 
         <div className="px-4 py-6 md:px-11 md:pt-11 md:pb-16">
           <Routes>
-            <Route path="/" element={<Home />} />
+            <Route path="/" element={<Home items={items} />} />
             <Route path="/projects" element={<Projects />} />
-            <Route path="/clients" element={<Clients />} />
-            <Route path="/clients/:clientId" element={<ClientOverview />} />
+            <Route path="/clients" element={<Clients items={items} />} />
             {role === "admin" ? (
               <>
                 <Route path="/finance" element={<Finance />} />
