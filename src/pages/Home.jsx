@@ -39,8 +39,8 @@ export function Home({ items = data.items }) {
       <section className="grid grid-cols-3 gap-3 py-5">
         {counts.map(([id, label, count]) => (
           <Button key={id} active={focus === id} className="pb-2" onClick={() => setFocus(id)}>
-            <span className="block font-serif text-[28px] leading-none md:text-[32px]">{count}</span>
-            <span className="mt-1 block text-[10px] tracking-[0.14em] text-muted uppercase">{label}</span>
+            <span className={`block font-serif text-[28px] leading-none md:text-[32px] ${id === "us" ? "text-accent" : ""}`}>{count}</span>
+            <span className={`mt-1 block text-[10px] tracking-[0.14em] uppercase ${id === "us" ? "text-accent" : id === "client" ? "text-ink" : "text-muted"}`}>{label}</span>
           </Button>
         ))}
       </section>
