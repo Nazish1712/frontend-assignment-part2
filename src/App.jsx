@@ -24,10 +24,10 @@ export function App() {
   const [menuOpen, setMenuOpen] = useState(false);
 
   const handleThemeChange = () => {
-    const nextTheme = document.documentElement.classList.contains("dark") ? "light" : "dark";
-    document.documentElement.classList.toggle("dark", nextTheme === "dark");
-    localStorage.setItem("theme", nextTheme);
-    setIsDark(nextTheme === "dark");
+    const currentTheme = document.documentElement.classList.contains("dark") ? "light" : "dark";
+    document.documentElement.classList.toggle("dark");
+    localStorage.setItem("theme", currentTheme);
+    setIsDark(currentTheme === "dark");
   };
 
   return (
@@ -43,7 +43,6 @@ export function App() {
           </button>
           <ThemeToggle isDark={isDark} onTheme={handleThemeChange} />
         </div>
-
         <div className="px-4 py-6 md:px-11 md:pt-11 md:pb-16">
           <div className="flex items-end justify-between gap-4">
             <div>
@@ -54,10 +53,6 @@ export function App() {
               <ThemeToggle isDark={isDark} onTheme={handleThemeChange} />
             </div>
           </div>
-
-          <p className="mt-8 max-w-xl text-[13px] text-ink-soft">
-            The Workspace shell is using the same cream page, sidebar, type, and light/dark colors as the All work screen. Module pages come next.
-          </p>
         </div>
       </main>
     </div>

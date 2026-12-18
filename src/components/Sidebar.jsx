@@ -11,6 +11,10 @@ function Nav() {
           {label}
         </span>
       ))}
+
+      <div className="mt-[22px] border-t border-rule pt-3.5">
+        <span className="block py-[3px] text-ink-soft">Design system</span>
+      </div>
     </nav>
   );
 }
@@ -18,12 +22,9 @@ function Nav() {
 export function Sidebar({ open, onClose }) {
   return (
     <>
-      <aside className="hidden w-[218px] shrink-0 border-r border-rule bg-sidebar px-[22px] py-[34px] md:flex md:min-h-screen md:flex-col">
+      <aside className="hidden w-[218px] shrink-0 border-r border-rule bg-sidebar px-[22px] py-[34px] md:block">
         <div className="mb-5 border-b border-rule pb-3.5 font-serif text-[19px] italic">Workspace</div>
         <Nav />
-        <div className="mt-auto border-t border-rule pt-4">
-          <span className="block py-[3px] text-ink-soft">Design system</span>
-        </div>
       </aside>
 
       {open ? (
@@ -36,11 +37,8 @@ export function Sidebar({ open, onClose }) {
                 Close
               </button>
             </div>
-            <div className="flex min-h-[calc(100%-53px)] flex-col px-4 py-6">
+            <div className="px-4 py-6">
               <Nav />
-              <div className="mt-auto border-t border-rule pt-4">
-                <span className="block py-[3px] text-ink-soft">Design system</span>
-              </div>
             </div>
           </aside>
         </div>
