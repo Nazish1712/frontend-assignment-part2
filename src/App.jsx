@@ -1,5 +1,6 @@
 import { useState } from "react";
 import { NavLink, Navigate, Route, Routes } from "react-router-dom";
+import { ClientOverview } from "./pages/ClientOverview.jsx";
 import { Clients } from "./pages/Clients.jsx";
 import { DesignSystem } from "./pages/DesignSystem.jsx";
 import { Finance } from "./pages/Finance.jsx";
@@ -97,6 +98,7 @@ export function App() {
             <Route path="/" element={<Home />} />
             <Route path="/projects" element={<Projects />} />
             <Route path="/clients" element={<Clients />} />
+            <Route path="/clients/:clientId" element={<ClientOverview />} />
             {role === "admin" ? (
               <>
                 <Route path="/finance" element={<Finance />} />
