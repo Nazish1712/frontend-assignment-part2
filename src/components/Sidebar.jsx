@@ -1,30 +1,45 @@
-const MODULES = ["Projects", "Clients", "Finance", "Hiring", "Sales"];
+import { NavLink } from "react-router-dom";
+import { MODULES } from "../utils/constants.js";
 
-function Nav() {
+function Item({ to, end, onClose, children }) {
+  return (
+    <NavLink to={to} end={end} onClick={onClose} className={({ isActive }) => `block py-[3px] ${isActive ? "text-ink" : "text-ink-soft"}`}>
+      {children}
+    </NavLink>
+  );
+}
+
+function Nav({ role, onClose }) {
+  const modules = MODULES.filter((item) => role === "admin" || !item.adminOnly);
+
   return (
     <nav>
-      <span className="block py-[3px] text-ink">Home</span>
+      <Item to="/" end onClose={onClose}>
+        Home
+      </Item>
 
       <p className="mt-[22px] mb-2 text-[10px] tracking-[0.14em] text-muted uppercase">Workspace</p>
-      {MODULES.map((label) => (
-        <span key={label} className="block py-[3px] text-ink-soft">
-          {label}
-        </span>
+      {modules.map((item) => (
+        <Item key={item.path} to={item.path} onClose={onClose}>
+          {item.label}
+        </Item>
       ))}
 
       <div className="mt-[22px] border-t border-rule pt-3.5">
-        <span className="block py-[3px] text-ink-soft">Design system</span>
+        <Item to="/design-system" onClose={onClose}>
+          Design system
+        </Item>
       </div>
     </nav>
   );
 }
 
-export function Sidebar({ open, onClose }) {
+export function Sidebar({ role, open, onClose }) {
   return (
     <>
       <aside className="hidden w-[218px] shrink-0 border-r border-rule bg-sidebar px-[22px] py-[34px] md:block">
         <div className="mb-5 border-b border-rule pb-3.5 font-serif text-[19px] italic">Workspace</div>
-        <Nav />
+        <Nav role={role} />
       </aside>
 
       {open ? (
@@ -38,7 +53,7 @@ export function Sidebar({ open, onClose }) {
               </button>
             </div>
             <div className="px-4 py-6">
-              <Nav />
+              <Nav role={role} onClose={onClose} />
             </div>
           </aside>
         </div>
