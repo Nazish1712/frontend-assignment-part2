@@ -1,12 +1,6 @@
 # Workspace
 
-Part 2 of the frontend internship assignment: five modules that share one home.
-
-This repository is a new app. It keeps the visual identity of the Part 1 All work dashboard: warm cream page, sidebar, Newsreader headings, Inter body text, thin rules, and a light/dark theme saved in the browser. The Part 1 project was not changed.
-
-## This step
-
-React, Vite, Tailwind CSS, and React Router are installed. The shared color and type tokens are in `src/index.css`. The screen is the Workspace frame only: sidebar, Home heading, and the theme toggle. Sample data, reusable components, and the eight pages are not built yet.
+Part 2 of the frontend internship assignment. One app holds Projects, Clients, Finance, Hiring, and Sales. It keeps the Part 1 look: cream page, sidebar, Newsreader headings, Inter body text, and a light/dark theme saved in the browser. The Part 1 project was not changed.
 
 ## Run it
 
@@ -16,6 +10,8 @@ npm run dev
 ```
 
 Then open the local URL Vite prints.
+
+The Admin view shows all five modules. The Editor view shows Projects and Clients. Home lists what needs attention today. Clients is the page for a call: pick a client, read their latest message, and see what is waiting on us or on them.
 
 ## Colors
 
@@ -36,18 +32,12 @@ The tokens match the Part 1 dashboard. Tailwind utilities such as `bg-page`, `te
 
 ## Type
 
-Newsreader is the serif for page headings and dates. Inter is the body font. JetBrains Mono is available for ids and counts. Page headings are 44px on a laptop and 36px on a phone.
+Newsreader is the serif for page headings and dates. Inter is the body font. JetBrains Mono is used for times and counts. Page headings are 44px on a laptop and 36px on a phone.
 
 ## Spacing
 
-The later design system page will show this scale. Tailwind’s default spacing already matches it: `1` is 4px, `2` is 8px, `3` is 12px, `4` is 16px, `6` is 24px, `8` is 32px, and `11` is 44px.
-
-## What comes next
-
-1. Connected sample data for Projects, Clients, Finance, Hiring, and Sales.
-2. Eight reusable components, then the design system page.
-3. Role-aware navigation, the five module lists, Home, and the client overview.
+The design system page shows the scale used in the app: 4, 8, 12, 16, and 22.
 
 ## How I used AI
 
-I decided to keep the Part 1 look and to start with the app shell before the module pages. Cursor set up this Vite project and carried the existing color and type tokens into it.
+I used AI to set up the project in React and Tailwind CSS, and for the beginning push. I also used it for repetitive tasks, like building the Home screen in the same way as the Clients screen.
