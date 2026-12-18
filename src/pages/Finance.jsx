@@ -1,5 +1,3 @@
-import { PageHeading } from "../components/Header.jsx";
-
 export function Finance() {
-  return <PageHeading title="Finance" />;
+  return <h1 className="font-serif text-[36px] leading-none font-normal md:text-[44px]">Finance</h1>;
 }

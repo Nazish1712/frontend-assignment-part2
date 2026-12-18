@@ -1,5 +1,3 @@
-import { PageHeading } from "../components/Header.jsx";
-
 export function DesignSystem() {
-  return <PageHeading title="Design system" />;
+  return <h1 className="font-serif text-[36px] leading-none font-normal md:text-[44px]">Design system</h1>;
 }

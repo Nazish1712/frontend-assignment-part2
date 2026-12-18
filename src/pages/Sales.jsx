@@ -1,5 +1,3 @@
-import { PageHeading } from "../components/Header.jsx";
-
 export function Sales() {
-  return <PageHeading title="Sales" />;
+  return <h1 className="font-serif text-[36px] leading-none font-normal md:text-[44px]">Sales</h1>;
 }
