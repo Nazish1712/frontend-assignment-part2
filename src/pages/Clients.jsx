@@ -17,21 +17,29 @@ export function Clients({ items = data.items }) {
     <div>
       <h1 className="font-serif text-[36px] leading-none font-normal md:text-[44px]">Clients</h1>
 
-      <select
-        className="mt-4 border border-rule bg-page px-2 py-1.5 text-[13px] text-ink"
-        aria-label="Select client"
-        value={clientId}
-        onChange={(event) => {
-          setClientId(event.target.value);
-          setFilter("all");
-        }}
-      >
-        {data.clients.map((item) => (
-          <option key={item.id} value={item.id}>
-            {item.name}
-          </option>
-        ))}
-      </select>
+      <div className="relative mt-4 inline-flex">
+        <select
+          className="absolute inset-0 cursor-pointer opacity-0"
+          aria-label="Select client"
+          value={clientId}
+          onChange={(event) => {
+            setClientId(event.target.value);
+            setFilter("all");
+          }}
+        >
+          {data.clients.map((item) => (
+            <option key={item.id} value={item.id}>
+              {item.name}
+            </option>
+          ))}
+        </select>
+        <span className="inline-flex items-center gap-1.5 border border-rule bg-page px-2 py-1.5 text-[13px] text-ink">
+          {client.name}
+          <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" aria-hidden="true">
+            <path d="M6 9l6 6 6-6" />
+          </svg>
+        </span>
+      </div>
 
       <p className="mt-2 text-ink-soft">
         {client.contact} · {client.position}
