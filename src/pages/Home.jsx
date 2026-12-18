@@ -1,4 +1,9 @@
 import { useState } from "react";
+import { Button } from "../components/Button.jsx";
+import { EmptyState } from "../components/EmptyState.jsx";
+import { Input } from "../components/Input.jsx";
+import { StatusTag } from "../components/StatusTag.jsx";
+import { Tabs } from "../components/Tabs.jsx";
 import data from "../../data/workspace.json";
 
 const MONTHS = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
@@ -43,23 +48,17 @@ export function Home({ items = data.items }) {
 
       <section className="grid grid-cols-3 gap-3 py-5">
         {counts.map(([id, label, count]) => (
-          <button key={id} type="button" className={`border-b-2 pb-2 text-left ${focus === id ? "border-accent" : "border-transparent"}`} onClick={() => setFocus(id)}>
+          <Button key={id} active={focus === id} className="pb-2" onClick={() => setFocus(id)}>
             <span className="block font-serif text-[28px] leading-none md:text-[32px]">{count}</span>
             <span className="mt-1 block text-[10px] tracking-[0.14em] text-muted uppercase">{label}</span>
-          </button>
+          </Button>
         ))}
       </section>
 
-      <div className="flex gap-1 overflow-x-auto">
-        {tabs.map(([id, label, count]) => (
-          <button key={id} type="button" className={`shrink-0 border-b-2 px-3 py-3 text-[13px] ${module === id ? "border-accent text-ink" : "border-transparent text-muted"}`} onClick={() => setModule(id)}>
-            {label} <span className="ml-1.5 font-mono text-[11px]">{count}</span>
-          </button>
-        ))}
-      </div>
+      <Tabs tabs={tabs.map(([id, label, count]) => ({ id, label, count }))} value={module} onChange={setModule} />
 
       <div className="mt-4 flex flex-col gap-2">
-        <input className="w-full border border-rule bg-page px-2 py-1.5 text-[13px] text-ink" type="search" placeholder="Search..." value={search} onChange={(event) => setSearch(event.target.value)} />
+        <Input value={search} placeholder="Search..." onChange={setSearch} />
         <div className="relative inline-flex self-start">
           <select className="absolute inset-0 cursor-pointer opacity-0" value={clientId} aria-label="Client" onChange={(event) => setClientId(event.target.value)}>
             <option value="all">All clients</option>
@@ -79,13 +78,14 @@ export function Home({ items = data.items }) {
       </div>
 
       {shown.length === 0 ? (
-        <p className="py-8 font-serif text-[16px] text-ink-soft italic">No jobs found</p>
+        <EmptyState>No jobs found</EmptyState>
       ) : (
         <div className="mt-2">
           {shown.map((item) => {
             const client = clients[item.clientId];
             const [, month, day] = item.dueDate.split("-");
             const due = item.dueDate === data.today ? "Today" : `${MONTHS[Number(month) - 1]} ${Number(day)}`;
+            const late = item.dueDate < data.today;
             return (
               <div key={item.id} className="grid items-center gap-1 border-b border-rule py-3 md:grid-cols-[minmax(0,1fr)_90px_80px] md:gap-4">
                 <div className="min-w-0">
@@ -95,10 +95,10 @@ export function Home({ items = data.items }) {
                   </p>
                 </div>
                 <div className="flex items-center justify-between gap-3 md:contents">
-                  <span className="text-[10px] tracking-[0.12em] text-muted uppercase">{item.waitingOn === "us" ? "On us" : "On client"}</span>
-                  <span className={`due md:hidden ${item.dueDate < data.today ? "is-overdue" : ""}`}>{due}</span>
+                  <StatusTag waitingOn={item.waitingOn} />
+                  <span className={`due md:hidden ${late ? "is-overdue" : ""}`}>{due}</span>
                 </div>
-                <span className={`due hidden text-right md:block ${item.dueDate < data.today ? "is-overdue" : ""}`}>{due}</span>
+                <span className={`due hidden text-right md:block ${late ? "is-overdue" : ""}`}>{due}</span>
               </div>
             );
           })}

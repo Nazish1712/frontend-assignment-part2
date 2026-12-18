@@ -1,4 +1,8 @@
 import { useState } from "react";
+import { Card } from "../components/Card.jsx";
+import { EmptyState } from "../components/EmptyState.jsx";
+import { StatusTag } from "../components/StatusTag.jsx";
+import { Tabs } from "../components/Tabs.jsx";
 import data from "../../data/workspace.json";
 
 export function Clients({ items = data.items }) {
@@ -45,34 +49,34 @@ export function Clients({ items = data.items }) {
         {client.contact} · {client.position}
       </p>
 
-      <div className="mt-4 bg-sidebar px-4 py-3">
-        <div className="flex items-baseline justify-between gap-3">
-          <p className="text-[10px] tracking-[0.14em] text-muted uppercase">Last client message</p>
-          <p className="font-mono text-[11px] text-muted">{client.time}</p>
-        </div>
-        <p className="mt-2 font-serif text-[16px] leading-snug text-ink italic">“{client.lastMessage}”</p>
+      <div className="mt-4">
+        <Card label="Last client message" time={client.time}>
+          <p className="font-serif text-[16px] leading-snug text-ink italic">“{client.lastMessage}”</p>
+        </Card>
       </div>
 
-      <div className="mt-5 flex gap-4 overflow-x-auto">
-        <button type="button" className={`shrink-0 border-b-2 pb-2 ${filter === "all" ? "border-accent" : "border-transparent"}`} onClick={() => setFilter("all")}>
-          All ({clientItems.length})
-        </button>
-        <button type="button" className={`shrink-0 border-b-2 pb-2 ${filter === "us" ? "border-accent" : "border-transparent"}`} onClick={() => setFilter("us")}>
-          Waiting on us ({waitingOnUs.length})
-        </button>
-        <button type="button" className={`shrink-0 border-b-2 pb-2 ${filter === "client" ? "border-accent" : "border-transparent"}`} onClick={() => setFilter("client")}>
-          On client ({waitingOnClient.length})
-        </button>
+      <div className="mt-5">
+        <Tabs
+          tabs={[
+            { id: "all", label: "All", count: clientItems.length },
+            { id: "us", label: "Waiting on us", count: waitingOnUs.length },
+            { id: "client", label: "On client", count: waitingOnClient.length },
+          ]}
+          value={filter}
+          onChange={setFilter}
+        />
       </div>
 
-      {shown.length === 0 ? <p className="py-8 font-serif text-[16px] text-ink-soft italic">Nothing pending</p> : null}
+      {shown.length === 0 ? <EmptyState>Nothing pending</EmptyState> : null}
 
       <div className="mt-2">
         {shown.map((item) => (
           <div key={item.id} className="grid grid-cols-[80px_minmax(0,1fr)_70px] items-baseline gap-3 border-b border-rule py-3">
             <p className="text-ink-soft">{item.module}</p>
             <p>{item.text}</p>
-            <p className="text-right text-[10px] tracking-[0.12em] text-muted uppercase">{item.waitingOn === "us" ? "On us" : "On client"}</p>
+            <p className="text-right">
+              <StatusTag waitingOn={item.waitingOn} />
+            </p>
           </div>
         ))}
       </div>
